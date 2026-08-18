@@ -1,0 +1,5 @@
+interface:
+  display_name: "JIEKE AI Movie Prompt"
+  short_description: "Create cinematic AI-video prompts with directed acting and optics"
+  default_prompt: "Use $jie-ke-ai-movie-prompt to turn my scene idea into a production-ready cinematic video prompt with actor direction, focal length, and aperture."
+  # JIEKE AI SHOTLAB

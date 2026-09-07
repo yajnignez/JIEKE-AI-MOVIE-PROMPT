@@ -28,7 +28,7 @@ Read [references/scene-framework.md](references/scene-framework.md) for every re
 
 ### 1. Define characters before actions
 
-Start with the visible human characters and their immutable identity anchors. `subject_definitions` is reserved for people only: identity, age, face, hair, body proportions, wardrobe, role, personal prop, reference-image authority, and presence or absence. Do not put world rules, era, location, scenery, objects, camera, lighting, sound, motivation, or filmmaking rules there. Define only the necessary visible production facts later in `detailed_description`.
+Start with every major visible human character and the major visible scene. `subject_definitions` must define people with identity, age, face, hair, body proportions, wardrobe, role, personal prop, reference-image authority, and presence or absence. It must also contain one `<场景>` line with visible time, location, environment, spatial layout, and key background conditions that affect the action. Do not put camera, lighting, sound, motivation, or filmmaking commentary in character lines. Reference-image subjects use the supplied reference identifier; unreferenced subjects use detailed appearance text.
 
 For each reference image, bind it to one stable label and state exactly what it controls. Preserve face geometry, age, hair, wardrobe, body proportions, key props, and identity; do not copy an image's unrelated background or composition. If a subject is generated without a reference, describe the appearance needed for the action and state that identity is model-generated.
 
@@ -99,13 +99,14 @@ non_diegetic_music:
 
 Rules for this structure:
 
-- `subject_definitions` comes first and defines visible people only: name or role, approximate age, face, hair, body proportions, wardrobe, key personal prop, reference-image authority, and presence or absence. Do not put scenery, era, world rules, objects, camera, lighting, sound, or filmmaking commentary in this field.
+- `subject_definitions` comes first and defines every major visible person plus one major visible scene. People require name or role, approximate age, face, hair, body proportions, wardrobe, key personal prop, reference-image authority, and presence or absence. `<场景>` requires visible time, location, environment, spatial layout, and key background conditions. Do not put camera, lighting, sound, motivation, or filmmaking commentary in character lines.
 - `summary` is one concise generation sentence with duration, mode, causal action, and ending state.
 - `retention_analysis` contains only special preservation or absence instructions and may be minimal; do not repeat the subject definitions.
-- `detailed_description` contains only production style, actor-performance direction, and at most one necessary scene description.
+- `detailed_description` contains production style and actor-performance direction, with at most one necessary scene description; do not use it to repeat the subject definitions.
 - `[Shot 1]` means one continuous take with no edit. Add `[Shot 2]` or more only when the clip genuinely contains a cut, and give every shot its own copy-ready action and camera text.
 - `overall_soundscape` contains only diegetic ambience, synchronized effects, and dialogue.
 - `non_diegetic_music` contains only score instructions or `无非叙事音乐`.
+- Every entrance, prop, movement, and line must have a visible or audible trigger in the same clip; use explicit Chinese punctuation for dialogue and action order.
 - Do not put human-facing explanation inside any field.
 - For a sequence of short clips, repeat the seven-field structure for every independently copied clip rather than hiding critical identity or environment facts in a global note.
 

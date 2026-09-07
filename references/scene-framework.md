@@ -6,7 +6,7 @@ Use this reference to turn narrative intent into visible, temporally ordered scr
 
 ## Character-first intake
 
-Before action, name every visible human character. Keep `subject_definitions` limited to character identity, age, appearance, wardrobe, role, reference-image authority, and presence or absence. Do not place scenery, era, world rules, objects, camera, lighting, sound, motivation, or filmmaking commentary in that field. Put only the necessary visible scene facts in `detailed_description`.
+Before action, name every major visible human character and the major visible scene. Keep character lines in `subject_definitions` limited to character identity, age, appearance, wardrobe, role, reference-image authority, and presence or absence, then add one `<场景>` line containing visible time, location, environment, spatial layout, and key background conditions. Do not place camera, lighting, sound, motivation, or filmmaking commentary in character lines. Reference-image subjects use the supplied reference identifier; unreferenced subjects use detailed appearance text.
 
 For Seedance 2.5 structured prompts, compile the result in this order:
 

@@ -8,7 +8,7 @@ It focuses on playable actor direction, micro-expression timing, blocking, camer
 
 ## What it produces
 
-Every response is organized as:
+For general director requests, the skill may organize a response as:
 
 1. `导演判断`
 2. `完整生成提示词`
@@ -16,7 +16,7 @@ Every response is organized as:
 4. `建议参数`
 5. `挑片标准`
 
-The default is an 8-second, 9:16 live-action shot when the user does not specify otherwise. Explicit user settings always take precedence. The prompt includes a practical focal length and f-stop choice rather than using camera terms as decoration.
+For a direct video-generation request, the returned prompt itself is the primary artifact. The default is an 8-second, 9:16 live-action shot when the user does not specify otherwise. Explicit user settings always take precedence. The prompt includes a practical focal length and f-stop choice rather than using camera terms as decoration.
 
 For Seedance 2.5 structured output, use this exact order for each independently copied clip:
 
@@ -30,7 +30,7 @@ overall_soundscape:
 non_diegetic_music:
 ```
 
-The subject definitions come before action and define people only: identity, age, appearance, wardrobe, role, reference authority, and presence or absence. Shared background and global production defaults appear once at the beginning of a multi-clip file. `retention_analysis` only records special preservation or absence needs. `detailed_description` contains production style, actor-performance direction, and at most one necessary scene description. `[Shot 1]` means one continuous take; add `[Shot 2]` only for a real cut. Every field is copy-ready generation text. `overall_soundscape` is diegetic audio; `non_diegetic_music` is score only.
+The subject definitions come before action and define every major visible person plus one visible scene. People require identity, age, appearance, wardrobe, role, reference authority, and presence or absence; `<场景>` records visible time, location, environment, spatial layout, and key background conditions. Shared background and global production defaults appear once at the beginning of a multi-clip file. `retention_analysis` only records special preservation, absence, changed state, or spatial-continuity needs. `detailed_description` contains production style and actor-performance direction, with at most one necessary scene description. `[Shot 1]` means one continuous take; add `[Shot 2]` only for a real cut. Every field is copy-ready generation text. Every entrance, prop, movement, and line needs a visible or audible trigger in the same clip and uses explicit Chinese punctuation. `overall_soundscape` is diegetic audio; `non_diegetic_music` is score only.
 
 ## 中文说明
 
@@ -50,7 +50,7 @@ overall_soundscape:
 non_diegetic_music:
 ```
 
-其中 `subject_definitions` 只定义人物、年龄、外形、服装、角色、参考图和是否出镜。全片背景和统一制作基准只在文件开头说明一次；`retention_analysis` 只写特殊留存或缺席；`detailed_description` 只写制作风格、表演指导和必要场景。`[Shot 1]` 表示一镜到底，只有真实剪辑才增加 `[Shot 2]`。所有字段都应能直接复制给视频模型，不加入面向人的解释。
+其中 `subject_definitions` 定义每段主要人物，并用 `<场景>`定义可见时间、地点、环境和空间布局；有参考图写参考图标识，没有参考图写完整外形。全片背景和统一制作基准只在文件开头说明一次；`retention_analysis` 只写特殊留存、缺席、状态变化或空间连续性；`detailed_description` 只写制作风格和表演指导，最多保留一个必要场景描述。`[Shot 1]` 表示一镜到底，只有真实剪辑才增加 `[Shot 2]`。所有字段都应能直接复制给视频模型，不加入面向人的解释。
 
 ## Installation
 
@@ -88,5 +88,46 @@ Use only original, fictional, public-domain, or authorized likenesses and voices
 ## 安全
 
 只使用原创、虚构、公共领域或已获授权的人物形象与声音。授权不明确时，技能会改用虚构角色，并在 `导演判断` 中说明调整。
+
+## English Documentation
+
+### Overview
+
+JIEKE AI MOVIE PROMPT is a Codex skill for converting scripts, story fragments, storyboards, and reference images into production-ready cinematic prompts for AI video generation. It emphasizes causal blocking, readable camera language, actor performance, continuity, and synchronized sound.
+
+### Seedance 2.5 Output
+
+For Seedance 2.5, each independently copied clip uses this order:
+
+```text
+subject_definitions:
+summary:
+retention_analysis:
+detailed_description:
+[Shot 1]
+overall_soundscape:
+non_diegetic_music:
+```
+
+`subject_definitions` contains all major visible people and one `<场景>` definition. Reference-backed people keep their reference identifier; generated people receive explicit visual descriptions. Each clip is standalone. `[Shot 1]` means one continuous take, while additional shot blocks are used only for real edits. Dialogue and action order use explicit punctuation, and every entrance, prop, movement, and line has a visible or audible cause in the same clip.
+
+### Installation
+
+Copy this directory into the Codex skills directory, then invoke it with `$jie-ke-ai-movie-prompt` or a natural-language cinematic prompt request.
+
+### Repository Layout
+
+```text
+SKILL.md
+agents/openai.yaml
+references/scene-framework.md
+references/calibration-examples.md
+references/quality-rubric.md
+README.md
+```
+
+### Safety
+
+Use only original, fictional, public-domain, or authorized likenesses and voices. When authorization is unclear, substitute a fictional subject.
 
 <!-- JIEKE AI SHOTLAB | repository attribution -->

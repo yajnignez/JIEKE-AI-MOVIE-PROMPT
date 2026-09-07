@@ -9,7 +9,7 @@ description: Turn a plot fragment, character moment, or visual idea into a produ
 
 Turn the user's idea into a self-contained, shootable AI-video prompt. Prefer causal, observable direction over decorative adjectives.
 
-For Seedance 2.5 and other structured video generation requests, combine JIEKE's dramatic-engine and cinematic-language discipline with a subject-first Context-IR-style layout. This is a prompt-writing structure, not a claim about any proprietary model implementation.
+For Seedance 2.5 and other structured video generation requests, combine JIEKE's causal blocking and cinematic-language discipline with a subject-first layout. The returned fields must be copy-ready generation text, not a director's commentary or an explanation of the workflow.
 
 ## Read selectively
 
@@ -28,9 +28,16 @@ Read [references/scene-framework.md](references/scene-framework.md) for every re
 
 ### 1. Define characters before actions
 
-Start with the visible human characters, their immutable identity anchors, their current role, and the supplied reference-image authority. `subject_definitions` is reserved for people only: do not put world rules, era, location, scenery, props, camera, lighting, or sound there. Define those production facts later in `detailed_description`, where they can be expressed as observable visual conditions. A character definition must answer who is visible, what must remain unchanged, what the character wants now, and how the character is spatially related to other characters.
+Start with the visible human characters and their immutable identity anchors. `subject_definitions` is reserved for people only: identity, age, face, hair, body proportions, wardrobe, role, personal prop, reference-image authority, and presence or absence. Do not put world rules, era, location, scenery, objects, camera, lighting, sound, motivation, or filmmaking rules there. Define only the necessary visible production facts later in `detailed_description`.
 
 For each reference image, bind it to one stable label and state exactly what it controls. Preserve face geometry, age, hair, wardrobe, body proportions, key props, and identity; do not copy an image's unrelated background or composition. If a subject is generated without a reference, describe the appearance needed for the action and state that identity is model-generated.
+
+### 1.5. Remove model-irrelevant narration
+
+- Return only text that can be pasted into the video generator. Do not include analysis, rationale, workflow notes, director commentary, validation notes, or human-facing instructions inside a clip prompt.
+- State shared world background, era, and global production defaults once at the beginning of a multi-clip file. Do not repeat them as generic sections inside every clip.
+- In `retention_analysis`, mention only absence, changed appearance or state, a risky identity anchor, or required spatial continuity. Do not copy `subject_definitions`.
+- Keep `detailed_description` to production style and image formation, visible actor-performance direction, and at most one necessary scene description. Do not add separate world-setting, dramatic-engine, director-staging, continuity-rules, or action-analysis essays.
 
 ### 2. Build the dramatic engine
 
@@ -92,13 +99,14 @@ non_diegetic_music:
 
 Rules for this structure:
 
-- `subject_definitions` comes first and defines visible people only: name or role, approximate age, face, hair, body proportions, wardrobe, key personal prop, current role, reference-image authority, and whether the person is absent and must not be generated. Do not put scenery, era, world rules, objects, camera, lighting, or sound in this field.
-- `summary` states model, duration, aspect ratio, generation mode, shot count, causal action chain, and visible ending state.
-- `retention_analysis` states what each reference or persistent object must retain and what may change. Resolve reference conflicts explicitly.
-- `detailed_description` describes the era, world rules, location, time, scene layout, social context, persistent objects, character objectives and obstacles, emotional/expression progression, physical action, director's staging intention, production style, cinematography, camera or virtual-camera language, lens, aperture, focus, lighting, color, motion cadence, and continuity constraints before the numbered shot instructions.
-- Each `[Shot N]` is independently generatable. Repeat the necessary subject identities, location, era, immediate trigger, camera language, dialogue stimulus, ordered action, and ending state. Never say “承接上一镜头”, “下一镜头继续”, “如前”, or rely on a pronoun whose referent is outside the block.
-- `overall_soundscape` contains only diegetic ambience, synchronized effects, and dialogue. Each speaker's language, accent, pace, timbre, volume, and current emotion must be stated immediately before the line in every independent shot.
-- `non_diegetic_music` separately defines score, instrumentation, tempo, cue changes, and ending behavior. Use `无非叙事音乐` when music is not wanted.
+- `subject_definitions` comes first and defines visible people only: name or role, approximate age, face, hair, body proportions, wardrobe, key personal prop, reference-image authority, and presence or absence. Do not put scenery, era, world rules, objects, camera, lighting, sound, or filmmaking commentary in this field.
+- `summary` is one concise generation sentence with duration, mode, causal action, and ending state.
+- `retention_analysis` contains only special preservation or absence instructions and may be minimal; do not repeat the subject definitions.
+- `detailed_description` contains only production style, actor-performance direction, and at most one necessary scene description.
+- `[Shot 1]` means one continuous take with no edit. Add `[Shot 2]` or more only when the clip genuinely contains a cut, and give every shot its own copy-ready action and camera text.
+- `overall_soundscape` contains only diegetic ambience, synchronized effects, and dialogue.
+- `non_diegetic_music` contains only score instructions or `无非叙事音乐`.
+- Do not put human-facing explanation inside any field.
 - For a sequence of short clips, repeat the seven-field structure for every independently copied clip rather than hiding critical identity or environment facts in a global note.
 
 The structured prompt remains subject-first even when the shot opens on an environment: introduce the subject and its reason for being in that environment before the camera movement. Every camera instruction must be motivated by a visible action or information transfer.

@@ -30,7 +30,7 @@ overall_soundscape:
 non_diegetic_music:
 ```
 
-The subject definitions come before atmosphere or action and define people only: identity, age, appearance, wardrobe, role, reference authority, and absence/presence. Era, world rules, setting, persistent objects, director's staging, cinematography, lighting, and sound belong in the later fields. Every shot repeats enough context to work without a previous shot. `overall_soundscape` is diegetic audio; `non_diegetic_music` is score only.
+The subject definitions come before action and define people only: identity, age, appearance, wardrobe, role, reference authority, and presence or absence. Shared background and global production defaults appear once at the beginning of a multi-clip file. `retention_analysis` only records special preservation or absence needs. `detailed_description` contains production style, actor-performance direction, and at most one necessary scene description. `[Shot 1]` means one continuous take; add `[Shot 2]` only for a real cut. Every field is copy-ready generation text. `overall_soundscape` is diegetic audio; `non_diegetic_music` is score only.
 
 ## 中文说明
 
@@ -50,7 +50,7 @@ overall_soundscape:
 non_diegetic_music:
 ```
 
-其中 `subject_definitions` 只定义人物、年龄、外形、服装、角色、参考图和是否出镜。年代、世界观、场景、道具、导演调度、摄影风格、光线和镜头语言写入 `detailed_description`，`overall_soundscape` 只写画内声音，`non_diegetic_music` 单独写非叙事音乐。每个 `[Shot N]` 都可以脱离其他片段独立生成。
+其中 `subject_definitions` 只定义人物、年龄、外形、服装、角色、参考图和是否出镜。全片背景和统一制作基准只在文件开头说明一次；`retention_analysis` 只写特殊留存或缺席；`detailed_description` 只写制作风格、表演指导和必要场景。`[Shot 1]` 表示一镜到底，只有真实剪辑才增加 `[Shot 2]`。所有字段都应能直接复制给视频模型，不加入面向人的解释。
 
 ## Installation
 

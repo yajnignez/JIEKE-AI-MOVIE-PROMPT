@@ -6,7 +6,7 @@ Use this reference to turn narrative intent into visible, temporally ordered scr
 
 ## Character-first intake
 
-Before atmosphere or camera language, name every visible human character. Keep `subject_definitions` limited to character identity, age, appearance, wardrobe, role, reference-image authority, and absence/presence. Do not place scenery, era, world rules, props, camera, lighting, or sound in that field. Put those production facts in `detailed_description`, where they can be tied to visible image formation and action.
+Before action, name every visible human character. Keep `subject_definitions` limited to character identity, age, appearance, wardrobe, role, reference-image authority, and presence or absence. Do not place scenery, era, world rules, objects, camera, lighting, sound, motivation, or filmmaking commentary in that field. Put only the necessary visible scene facts in `detailed_description`.
 
 For Seedance 2.5 structured prompts, compile the result in this order:
 
@@ -20,7 +20,7 @@ overall_soundscape:
 non_diegetic_music:
 ```
 
-Repeat the seven fields for each independent short clip. A shot block must stand alone with its own character identities, era, setting, trigger, camera language, action order, dialogue stimulus, and ending state. `overall_soundscape` is diegetic; `non_diegetic_music` is score only.
+Repeat the seven fields for each independent short clip. A shot block must stand alone with its own character identities, setting, trigger, camera language, action order, dialogue stimulus, and ending state. `[Shot 1]` is one continuous take; add another shot only for a real cut. `retention_analysis` is only for special preservation or absence needs. `overall_soundscape` is diegetic; `non_diegetic_music` is score only.
 
 ## Dramatic engine
 

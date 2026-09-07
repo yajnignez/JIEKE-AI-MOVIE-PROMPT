@@ -9,6 +9,8 @@ description: Turn a plot fragment, character moment, or visual idea into a produ
 
 Turn the user's idea into a self-contained, shootable AI-video prompt. Prefer causal, observable direction over decorative adjectives.
 
+For Seedance 2.5 and other structured video generation requests, combine JIEKE's dramatic-engine and cinematic-language discipline with a subject-first Context-IR-style layout. This is a prompt-writing structure, not a claim about any proprietary model implementation.
+
 ## Read selectively
 
 Read [references/scene-framework.md](references/scene-framework.md) for every request. Read [references/calibration-examples.md](references/calibration-examples.md) when the input is sparse, multi-actor, or genre-specific. Apply [references/quality-rubric.md](references/quality-rubric.md) silently before answering.
@@ -24,25 +26,31 @@ Read [references/scene-framework.md](references/scene-framework.md) for every re
 
 ## Workflow
 
-### 1. Build the dramatic engine
+### 1. Define subjects before actions
+
+Start with the visible subjects, their immutable identity anchors, their current role, and the supplied reference-image authority. Define the era, world rules, location, time, and environmental conditions before describing the action. A subject definition must answer who or what is visible, what must remain unchanged, what the subject wants now, and how the subject is spatially related to other subjects.
+
+For each reference image, bind it to one stable label and state exactly what it controls. Preserve face geometry, age, hair, wardrobe, body proportions, key props, and identity; do not copy an image's unrelated background or composition. If a subject is generated without a reference, describe the appearance needed for the action and state that identity is model-generated.
+
+### 2. Build the dramatic engine
 
 Infer: what happened immediately before; what each actor wants; what blocks the want; what may be lost; the private sentence beneath the behavior; and the moment the tactic changes. Use these decisions to design visible action, never as an essay.
 
-### 2. Write a playable arc
+### 3. Write a playable arc
 
 Create chronological beats. Each beat must state a trigger or focus, the actor's decision, one or two restrained physical responses, and the transition. Thought precedes movement by a fraction of a second. Use only 2-4 high-value micro-behaviors in an 8-second close shot.
 
 Use eye focus, blink delay, breath, swallow, jaw pressure, lip preparation, asymmetry, posture, hand pressure, weight shift, and reaction delay. Keep physiology continuous and reserve the strongest change for the turn.
 
-### 3. Direct the shot
+### 4. Direct the shot
 
 Choose one camera concept that supports the acting. Always specify framing, focal length in millimeters, aperture/f-stop, camera distance or shot size, movement, depth of field, focus behavior, light direction and motivation, background activity, and continuity. Use a practical aperture: approximately f/1.8-f/2.8 for isolated close acting, f/2.8-f/4 for two-person dialogue, and f/4-f/8 when environment or movement must remain readable. Keep eyes in focus; do not use shallow depth of field as decoration.
 
-### 4. Prevent generation failures
+### 5. Prevent generation failures
 
 Include concise negative constraints for theatrical acting, instant emotion, synchronized facial movement, identity/wardrobe/age drift, wandering eyes, frozen breath, plastic skin, morphing, random gestures, extra people, camera shake, unmotivated cuts, background changes, and unwanted dialogue or lip-sync.
 
-### 5. Verify silently
+### 6. Verify silently
 
 Revise if the prompt lacks a playable objective and obstacle, causal emotion, a turn, duration-fitting timing, physiological continuity, stable eyeline, explicit focal length and aperture, or a clean ending pose.
 
@@ -67,6 +75,33 @@ One copy-ready prompt containing, in this order:
 7. a natural ending pose that can hold for editing.
 
 Target 250-450 Chinese characters or 180-320 English words for an 8-second shot, scaling with duration rather than padding with adjectives.
+
+### Seedance 2.5 structured output
+
+When the user requests a Seedance 2.5 prompt, a multi-shot prompt, or the detailed structured style, use this exact top-level order and keep all prose in Chinese unless another language is explicitly requested:
+
+```text
+subject_definitions:
+summary:
+retention_analysis:
+detailed_description:
+[Shot 1]
+overall_soundscape:
+non_diegetic_music:
+```
+
+Rules for this structure:
+
+- `subject_definitions` comes first and defines every visible person, object, reference-image role, era, world rule, location, and persistent identity anchor. Do not begin with atmosphere while leaving the subject ambiguous.
+- `summary` states model, duration, aspect ratio, generation mode, shot count, causal action chain, and visible ending state.
+- `retention_analysis` states what each reference or persistent object must retain and what may change. Resolve reference conflicts explicitly.
+- `detailed_description` describes the scene background, time, social context, character objectives, obstacles, emotional/expression progression, physical action, production style, lens, aperture, focus, lighting, color, motion cadence, and continuity constraints before the numbered shot instructions.
+- Each `[Shot N]` is independently generatable. Repeat the necessary subject identities, location, era, immediate trigger, camera language, dialogue stimulus, ordered action, and ending state. Never say “承接上一镜头”, “下一镜头继续”, “如前”, or rely on a pronoun whose referent is outside the block.
+- `overall_soundscape` contains only diegetic ambience, synchronized effects, and dialogue. Each speaker's language, accent, pace, timbre, volume, and current emotion must be stated immediately before the line in every independent shot.
+- `non_diegetic_music` separately defines score, instrumentation, tempo, cue changes, and ending behavior. Use `无非叙事音乐` when music is not wanted.
+- For a sequence of short clips, repeat the seven-field structure for every independently copied clip rather than hiding critical identity or environment facts in a global note.
+
+The structured prompt remains subject-first even when the shot opens on an environment: introduce the subject and its reason for being in that environment before the camera movement. Every camera instruction must be motivated by a visible action or information transfer.
 
 ### 负面约束
 

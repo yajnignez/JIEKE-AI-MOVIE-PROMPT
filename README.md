@@ -2,7 +2,7 @@
 
 <!-- JIEKE AI SHOTLAB -->
 
-A Codex Skill for turning a short plot, character moment, or visual idea into a production-ready cinematic AI-video prompt.
+A Codex Skill for turning a short plot, character moment, or visual idea into a production-ready cinematic AI-video prompt. It supports a subject-first structured format for Seedance 2.5 while retaining JIEKE's causal direction and actor-performance discipline.
 
 It focuses on playable actor direction, micro-expression timing, blocking, camera design, focal length, aperture, focus behavior, continuity, and generation-failure prevention.
 
@@ -17,6 +17,40 @@ Every response is organized as:
 5. `挑片标准`
 
 The default is an 8-second, 9:16 live-action shot when the user does not specify otherwise. Explicit user settings always take precedence. The prompt includes a practical focal length and f-stop choice rather than using camera terms as decoration.
+
+For Seedance 2.5 structured output, use this exact order for each independently copied clip:
+
+```text
+subject_definitions:
+summary:
+retention_analysis:
+detailed_description:
+[Shot 1]
+overall_soundscape:
+non_diegetic_music:
+```
+
+The subject definitions come before atmosphere or action and establish identity, reference authority, era, world rules, setting, and persistent objects. Every shot repeats enough context to work without a previous shot. `overall_soundscape` is diegetic audio; `non_diegetic_music` is score only.
+
+## 中文说明
+
+这是一个用于 Codex 的电影级 AI 视频提示词技能，帮助把剧情片段、人物表演和视觉想法转换成可执行的镜头提示词。
+
+它重点处理主体定义、人物动机、因果动作、微表情、走位、景别、焦距、光圈、焦点、光线、声音和连续性。针对 Seedance 2.5，技能采用主体优先的结构化输出，并要求每个独立片段都重复必要的人物、年代、场景、动作触发和结束状态。
+
+Seedance 2.5 结构固定为：
+
+```text
+subject_definitions:
+summary:
+retention_analysis:
+detailed_description:
+[Shot 1]
+overall_soundscape:
+non_diegetic_music:
+```
+
+其中 `subject_definitions` 先定义人物、道具、参考图、年代和世界规则，`overall_soundscape` 只写画内声音，`non_diegetic_music` 单独写非叙事音乐。每个 `[Shot N]` 都可以脱离其他片段独立生成。
 
 ## Installation
 
@@ -50,5 +84,9 @@ The watermark phrase `JIEKE AI SHOTLAB` is stored in source comments and metadat
 ## Safety
 
 Use only original, fictional, public-domain, or authorized likenesses and voices. When authorization is unclear, the Skill substitutes a fictional character and notes that change in `导演判断`.
+
+## 安全
+
+只使用原创、虚构、公共领域或已获授权的人物形象与声音。授权不明确时，技能会改用虚构角色，并在 `导演判断` 中说明调整。
 
 <!-- JIEKE AI SHOTLAB | repository attribution -->

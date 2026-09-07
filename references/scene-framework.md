@@ -4,6 +4,24 @@
 
 Use this reference to turn narrative intent into visible, temporally ordered screen behavior.
 
+## Subject-first intake
+
+Before atmosphere or camera language, name every visible subject and persistent object. Define identity, role, immutable visual traits, reference-image authority, era, world rules, location, time, and spatial relationship. Then state the subject's immediate objective and the environmental condition that makes the action possible. This ordering keeps the generation model from inventing a protagonist after the scene has already begun.
+
+For Seedance 2.5 structured prompts, compile the result in this order:
+
+```text
+subject_definitions:
+summary:
+retention_analysis:
+detailed_description:
+[Shot 1]
+overall_soundscape:
+non_diegetic_music:
+```
+
+Repeat the seven fields for each independent short clip. A shot block must stand alone with its own subject identity, era, setting, trigger, camera language, action order, dialogue stimulus, and ending state. `overall_soundscape` is diegetic; `non_diegetic_music` is score only.
+
 ## Dramatic engine
 
 Decide before writing time codes:

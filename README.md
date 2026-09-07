@@ -30,7 +30,7 @@ overall_soundscape:
 non_diegetic_music:
 ```
 
-The subject definitions come before atmosphere or action and establish identity, reference authority, era, world rules, setting, and persistent objects. Every shot repeats enough context to work without a previous shot. `overall_soundscape` is diegetic audio; `non_diegetic_music` is score only.
+The subject definitions come before atmosphere or action and define people only: identity, age, appearance, wardrobe, role, reference authority, and absence/presence. Era, world rules, setting, persistent objects, director's staging, cinematography, lighting, and sound belong in the later fields. Every shot repeats enough context to work without a previous shot. `overall_soundscape` is diegetic audio; `non_diegetic_music` is score only.
 
 ## 中文说明
 
@@ -50,7 +50,7 @@ overall_soundscape:
 non_diegetic_music:
 ```
 
-其中 `subject_definitions` 先定义人物、道具、参考图、年代和世界规则，`overall_soundscape` 只写画内声音，`non_diegetic_music` 单独写非叙事音乐。每个 `[Shot N]` 都可以脱离其他片段独立生成。
+其中 `subject_definitions` 只定义人物、年龄、外形、服装、角色、参考图和是否出镜。年代、世界观、场景、道具、导演调度、摄影风格、光线和镜头语言写入 `detailed_description`，`overall_soundscape` 只写画内声音，`non_diegetic_music` 单独写非叙事音乐。每个 `[Shot N]` 都可以脱离其他片段独立生成。
 
 ## Installation
 

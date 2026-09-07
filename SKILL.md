@@ -26,9 +26,9 @@ Read [references/scene-framework.md](references/scene-framework.md) for every re
 
 ## Workflow
 
-### 1. Define subjects before actions
+### 1. Define characters before actions
 
-Start with the visible subjects, their immutable identity anchors, their current role, and the supplied reference-image authority. Define the era, world rules, location, time, and environmental conditions before describing the action. A subject definition must answer who or what is visible, what must remain unchanged, what the subject wants now, and how the subject is spatially related to other subjects.
+Start with the visible human characters, their immutable identity anchors, their current role, and the supplied reference-image authority. `subject_definitions` is reserved for people only: do not put world rules, era, location, scenery, props, camera, lighting, or sound there. Define those production facts later in `detailed_description`, where they can be expressed as observable visual conditions. A character definition must answer who is visible, what must remain unchanged, what the character wants now, and how the character is spatially related to other characters.
 
 For each reference image, bind it to one stable label and state exactly what it controls. Preserve face geometry, age, hair, wardrobe, body proportions, key props, and identity; do not copy an image's unrelated background or composition. If a subject is generated without a reference, describe the appearance needed for the action and state that identity is model-generated.
 
@@ -92,10 +92,10 @@ non_diegetic_music:
 
 Rules for this structure:
 
-- `subject_definitions` comes first and defines every visible person, object, reference-image role, era, world rule, location, and persistent identity anchor. Do not begin with atmosphere while leaving the subject ambiguous.
+- `subject_definitions` comes first and defines visible people only: name or role, approximate age, face, hair, body proportions, wardrobe, key personal prop, current role, reference-image authority, and whether the person is absent and must not be generated. Do not put scenery, era, world rules, objects, camera, lighting, or sound in this field.
 - `summary` states model, duration, aspect ratio, generation mode, shot count, causal action chain, and visible ending state.
 - `retention_analysis` states what each reference or persistent object must retain and what may change. Resolve reference conflicts explicitly.
-- `detailed_description` describes the scene background, time, social context, character objectives, obstacles, emotional/expression progression, physical action, production style, lens, aperture, focus, lighting, color, motion cadence, and continuity constraints before the numbered shot instructions.
+- `detailed_description` describes the era, world rules, location, time, scene layout, social context, persistent objects, character objectives and obstacles, emotional/expression progression, physical action, director's staging intention, production style, cinematography, camera or virtual-camera language, lens, aperture, focus, lighting, color, motion cadence, and continuity constraints before the numbered shot instructions.
 - Each `[Shot N]` is independently generatable. Repeat the necessary subject identities, location, era, immediate trigger, camera language, dialogue stimulus, ordered action, and ending state. Never say “承接上一镜头”, “下一镜头继续”, “如前”, or rely on a pronoun whose referent is outside the block.
 - `overall_soundscape` contains only diegetic ambience, synchronized effects, and dialogue. Each speaker's language, accent, pace, timbre, volume, and current emotion must be stated immediately before the line in every independent shot.
 - `non_diegetic_music` separately defines score, instrumentation, tempo, cue changes, and ending behavior. Use `无非叙事音乐` when music is not wanted.
